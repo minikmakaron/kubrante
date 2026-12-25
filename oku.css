@@ -38,3 +38,4 @@ nav a{text-decoration:none}.kim a{text-decoration:none}.kim a:hover{text-decorat
 .pardus figure:not(#p1):not(#p6):not(#p7) .ac{aspect-ratio:4/5}
 .cows .bas dl>div,.basar .bas dl>div,.pardus .bas dl>div{grid-template-columns:8.6em minmax(0,1fr)}
 .sonraki b[style*="font-family:El"]{padding-top:.16em}
+.levhalar .grup{font-weight:400;font-size:clamp(30px,3.4vw,54px);line-height:1.1;border-top:2px solid;padding-top:16px;margin-bottom:-52px;scroll-margin-top:calc(var(--ust) + 16px)}@media(max-width:800px){.levhalar .grup{margin-bottom:-26px}}
