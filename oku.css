@@ -69,6 +69,10 @@ nav a{text-decoration:none}.kim a{text-decoration:none}.kim a:hover{text-decorat
 .gunes{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:color-mix(in srgb,#fff3c4,#dfe6f5 calc(var(--b,0)*100%));box-shadow:0 0 50px 22px color-mix(in srgb,#ffe08acc,#b9c8ee66 calc(var(--b,0)*100%));pointer-events:none}
 .e-salata,.e-salata~.x{background:#fdfdfd}.e-salata>img{display:none}.aks{position:absolute;left:50%;top:1.5%;height:97%;aspect-ratio:10/9;transform:translateX(-50%)}.aks div{position:absolute;inset:0;background:url(img/salata-aks.webp) center/100% 100%}
 .e-astoria{background:#f8dfe4;cursor:grab}.e-astoria:active{cursor:grabbing}.e-astoria>img,.e-cows>img,.e-fikirtepe>img{visibility:hidden}
-.e-gee{cursor:none}.e-harem>img{visibility:hidden}.e-harem{background:var(--z)}
+.e-gee{cursor:none}.e-harem>img{visibility:hidden}.e-harem{background:#fbfbf8}
 .renkler{position:absolute;right:24px;bottom:22px;display:flex;gap:10px;background:#fff;padding:10px;border-radius:40px}.renkler button{width:44px;height:44px;border-radius:50%}.renkler [aria-pressed=true]{outline:3px solid #17423d;outline-offset:2px}
 .renkisik{position:absolute;left:0;top:0;width:44vw;height:44vw;margin:-22vw;mix-blend-mode:screen;opacity:.42;pointer-events:none}.etki{isolation:isolate}.salonisik>img{filter:brightness(.78)}
+/* oyunun yaninda render */
+.oyun{margin-top:34px}.ikili{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;height:min(78vh,56vw)}.ikili>img{width:100%;height:100%;object-fit:cover}.ikili>.etki{height:100%}
+.asama{position:absolute;z-index:3;left:40px;bottom:26px;display:flex}.asama button{height:46px;padding:0 18px;background:#fffdf6;color:#3d2115;border:1px solid #3d2115;font-size:16px}.asama button+button{border-left:0}.asama button[aria-pressed=true]{background:#3d2115;color:#fffdf6}.e-basar{cursor:grab}
+@media(max-width:800px){.oyun{margin-top:22px}.ikili{grid-template-columns:minmax(0,1fr);height:auto}.ikili>img{height:62vw}.ikili>.etki{height:100vw}.asama{left:18px;bottom:14px}.asama button{padding:0 11px;font-size:14.5px;height:44px}.e-cows,.e-fikirtepe,.e-astoria{height:78vw}}
