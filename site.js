@@ -4,13 +4,12 @@ let sakin=false;try{sakin=localStorage.sakin==='1'}catch{}document.documentEleme
 if(sakin||matchMedia('(prefers-reduced-motion:reduce)').matches){const b=document.createElement('button');b.type='button';b.className='az';b.dataset.en=sakin?'Turn motion on':'Turn motion off';b.textContent=sakin?'Hareketi aç':'Hareketi kapat';b.onclick=()=>{try{localStorage.sakin=sakin?'':'1'}catch{}location.reload()};$('footer').append(b)}
 const pr=$$('.proje'),[mer,kar,sir]=pr,g=$('.gar'),k=$('.kesit'),oda=$$('.odalar button'),sal=$$('.salon'),lis=$$('.liste button'),yan=$$('.yanik'),kare=$$('.kareler>div:not(.renk)'),isi=$$('.renk i'),W=1.3,E=2.3,M=[.5179,.2577,.3436],gir_=$("#giris"),gim=$$(".gorseller img"),gbt=$$("li [data-g]");
 const boy=()=>innerHeight,kok=document.documentElement;
-// gezinti yalnizca sahnesi olan bir projeye tiklaninca acilir; acilista tekerlek siradan kaydirmadir
-// Her proje kendi araliginda gezilir; sonuna gelince sayfa biter, sonraki projeye dugmeyle gecilir. [bas, son, giris, ad]
+// acilista tekerlek siradan kaydirmadir
+// Sahneler proje sayfasindan acilir (index.html#sahne-karaoke). Sonuna gelince sayfa biter, siradaki projenin sayfasina baglantiyla gecilir. [bas, son, giris, ad]
 const AR=[[0,5.08,1.3,'Mercek Hotel'],[5.8,8.74,6.35,'Japan Karaoke'],[9.6,12.9,10.1,'Sirkeci Garı']];
-let tur=false,ara=AR[0];const turAc=(a=AR[0])=>{tur=true;ara=a;kok.classList.add('tur');$('#yol').style.setProperty('--tb',a[1]-a[0]);$('.siradaki button').textContent=AR[(AR.indexOf(a)+1)%3][3]},turKap=()=>{tur=false;kok.classList.remove('tur')};
+let tur=false,ara=AR[0];const turAc=(a=AR[0])=>{tur=true;ara=a;if(a===AR[0])setTimeout(yIndir);kok.classList.add('tur');$('#yol').style.setProperty('--tb',a[1]-a[0]);$$('.siradaki a').forEach((e,i)=>e.hidden=i!==AR.indexOf(a))},turKap=()=>{tur=false;kok.classList.remove('tur')};
 const arHangi=t=>AR.find(a=>t<=a[1]+.05)||AR[2];
 const git=t=>{const y=v=>scrollTo({top:v,behavior:sakin?'auto':'smooth'}),z=v=>scrollTo({top:v,behavior:'instant'});if(t>50){if(tur){turKap();z(0)}y(document.body.scrollHeight);return}if(t<=0){if(tur&&ara!==AR[0]){turKap();z(0)}else y(0);return}const a=arHangi(t);if(!tur||ara!==a){turAc(a);z(0)}y((t-a[0])*boy())};
-$('.siradaki button').onclick=()=>git(AR[(AR.indexOf(ara)+1)%3][2]);
 // girisle sahne arasinda yarim kalinmaz
 let sonY=0,yon=1,durT=0;addEventListener('scroll',()=>{yon=scrollY<sonY?-1:1;sonY=scrollY;clearTimeout(durT);if(tur&&ara===AR[0])durT=setTimeout(()=>{const h=scrollY/boy();if(h<.01)turKap();else if(h<1.27)git(yon<0?0:1.3)},180)},{passive:true});
 // okuma sayfasindan geri donunce kalinan sahne
@@ -38,7 +37,6 @@ $('.isik polygon').setAttribute('points',[[r.left+(y?2:0),y?r.top+2:r.bottom-2],
 // Mercek: kaydirdikca odada yurume. Dosya bir kez iner, sonra kare kare gezilir
 const yv=$('.yuru');let yHazir=false,yIstek=false,yHedef=0;
 async function yIndir(){if(yIstek)return;yIstek=true;try{const b=await(await fetch('video/mercek-yuruyus'+(innerWidth<900?'-k':'')+'.mp4')).blob();yv.src=URL.createObjectURL(b);yv.preload='auto';yv.onloadeddata=()=>{yHazir=true};yv.load()}catch(e){yIstek=false}}
-addEventListener('load',()=>setTimeout(yIndir,1200));
 let yo=-1;function yuru(o,p){o=yHazir?o:0;if(o!==yo){yo=o;mer.style.setProperty('--yo',o)}if(!yHazir||!o)return;yHedef=p*(yv.duration-.1);if(!yv.seeking&&Math.abs(yv.currentTime-yHedef)>.02)yv.currentTime=yHedef}
 // donen videolar yalnizca gorunurken oynar
 const oyna=(v,a)=>{if(!v)return;if(a&&!sakin){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
@@ -63,4 +61,5 @@ const kd=t<2.1?1-yum(kis((t-1.5)/.5)):yum(kis((t-2.15)/.6));kap.style.visibility
 if(t>=2.1&&t<6){const v=Math.min(1,Math.abs(H-oH)*42);sv+=((.62+.6*v)-sv)*(v>.1?.3:.04);ses.style.setProperty('--sv',sv);kar.classList.toggle('yandi',t>2.35);if(ustu>=0&&Math.abs(t-ustuT)>.12)ustu=-1;odaSec(ustu>=0?ustu:kis(Math.floor((t-2.75)/.5),0,4));sozDol(kis((t-2.6)/2.45))}
 if(t>=5.2){sir.style.setProperty('--iris',yum(kis((t-5.2)/.75))*125+'%');sec(t<8?0:t<8.65?1:2);const f=1-yum(kis((t-6.85)/.65));g.style.setProperty('--f',f);if(f>0){const a=g.getBoundingClientRect(),m=z-son<4000&&px!==null,rx=m?(px-a.left)/a.width:.5+.3*Math.sin(z/1700),ry=m?(py-a.top)/a.height:.4+.2*Math.sin(z/1100),R=.2*a.width;ix+=(rx*a.width-ix)*.08;iy+=(ry*a.height-iy)*.08;isi.forEach((e,j)=>{const w=z/1900+j*2.094;e.style.transform=`translate(${ix+Math.cos(w)*R}px,${iy+Math.sin(w)*R*.7}px)`})}g.classList.toggle('tam',f>.999);isik();const q=k.getBoundingClientRect();let fx=q.left+q.width*(.5+.34*Math.sin(z/2600)),fy=q.top+q.height*.68;if(z-son<4000&&px!==null)fx=px,fy=py;k.style.setProperty('--fx',fx-q.left+'px');k.style.setProperty('--fy',fy-q.top+'px')}
 oH=H;if(!onY&&t>3){onY=true;$$('.gar video').forEach(v=>v.preload='auto')}oyna($('.vitray'),t>=5.2&&t>6.8);kare.forEach((d,i)=>oyna($('video',d),t>=5.2&&i===aktifS));requestAnimationFrame(don)}requestAnimationFrame(don);
+{const i=['#sahne-mercek','#sahne-karaoke','#sahne-sirkeci'].indexOf(location.hash);if(i>=0&&!tur){history.scrollRestoration='manual';const a=AR[i];turAc(a);scrollTo({top:(a[2]-a[0])*boy(),behavior:'instant'})}}
 addEventListener('scroll',()=>kok.classList.toggle('inik',!tur&&scrollY>24),{passive:true});

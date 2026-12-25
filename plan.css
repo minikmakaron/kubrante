@@ -18,3 +18,4 @@
 @media(max-width:1000px){.yz>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:800px){.ozg{padding:calc(var(--ust) + 30px) 18px 0}.ozg header,.plan-bas{grid-template-columns:minmax(0,1fr);padding-bottom:36px}.ozg h1{font-size:14.5vw}.ozg li{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}.ozg li p,.plan-bas p{font-size:17px}.plan-bas{padding:56px 18px 20px}.yz{padding:44px 18px 16px}.yz>div{gap:28px 20px}}
 @media(max-width:520px){.yz>div{grid-template-columns:minmax(0,1fr)}}
+.iz{fill:#0000}.pr:focus-visible .iz{stroke:#b3231f;stroke-width:2}
