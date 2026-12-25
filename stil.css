@@ -1,3 +1,5 @@
+@font-face{font-family:Bas;font-weight:600;src:url(font/josefinsans-latin-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Bas;font-weight:600;src:url(font/josefinsans-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Deco;src:url(font/limelight-latin-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Deco;src:url(font/limelight-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:DecoInce;src:url(font/poiretone-latin-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -131,14 +133,14 @@ li b[style*=":Ince"],li b[style*=":DecoInce"]{-webkit-text-stroke:.35px}
 [style*="font-family:El"]{font-kerning:none}
 
 /* liste: dikkat ceken basliklar ve proje ikonlari */
-.katlar .kat h2{font:400 clamp(24px,2.15vw,36px)/1.04 Deco;text-transform:uppercase;padding-bottom:9px}.kat h2 span{display:block;width:min-content}
+.katlar .kat h2{font:600 clamp(24px,2.05vw,34px)/1.04 Bas;text-transform:uppercase;padding-bottom:9px}.kat h2 span{display:block;width:min-content}
 .kat li>*{display:grid;grid-template-columns:var(--ik,38px) minmax(0,1fr);column-gap:9px;align-items:center}.kat li b{grid-area:1/2;font-size:clamp(15px,1.3vw,23px)}.kat li>*>span{grid-area:2/2}.ga li b{font-size:clamp(14px,1.15vw,20px)}
 .ik{grid-area:1/1/3/2;width:var(--ik,38px);aspect-ratio:1;background:currentColor;-webkit-mask:url(img/ikonlar.webp) calc(var(--ix)*25%) calc(var(--iy)*33.333%)/500% 400%;mask:url(img/ikonlar.webp) calc(var(--ix)*25%) calc(var(--iy)*33.333%)/500% 400%;transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 li .acik .ik{color:#b3231f;transform:scale(1.14)}
 @media(min-width:801px){.katlar{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr) minmax(0,1fr) minmax(0,2.15fr);gap:0 26px}.kat ol{gap:0 18px}.kat li>*>span{font-size:13.5px}.kat li b[style*=":El"]{font-size:clamp(14px,1.16vw,21px)}.ga li b{font-size:clamp(13.5px,1.1vw,20px)}#giris h1{width:min(100vw - 95px,(100svh - 492px)*4.4)}}
-@media(min-width:801px) and (max-height:740px){.kat li>*{--ik:32px}.katlar .kat h2{font-size:min(1.2vw,20px);padding-bottom:5px;white-space:nowrap}.kat h2 span{width:auto}}
+@media(min-width:801px) and (max-height:740px){.kat li>*{--ik:32px}.katlar .kat h2{font-size:min(1.16vw,19.5px);padding-bottom:5px;white-space:nowrap}.kat h2 span{width:auto}}
 @media(min-width:801px) and (max-width:1180px){.katlar{gap:0 18px}.kat ol{gap:0 12px}.kat li>*{--ik:28px;column-gap:7px}.kat li b,.kat li b[style*=":El"]{font-size:14px;white-space:normal;height:auto;min-height:1.2em}.katlar .kat h2{font-size:22px;white-space:normal}.kat h2 span{width:min-content!important}}
-@media(max-width:800px){.kat li>*{--ik:30px;column-gap:8px}.kat li b{font-size:15px}.ga li b{font-size:14px}.kat li b[style*="Neon"]{font-size:14.4px}.katlar .kat h2{font-size:3.95vw;line-height:1.1;padding-bottom:4px}.kat h2 span{width:auto;white-space:nowrap}}
+@media(max-width:800px){.kat li>*{--ik:30px;column-gap:8px}.kat li b{font-size:15px}.ga li b{font-size:14px}.kat li b[style*="Neon"]{font-size:14.4px}.katlar .kat h2{font-size:3.85vw;line-height:1.1;padding-bottom:4px}.kat h2 span{width:auto;white-space:nowrap}}
 @media(max-width:800px) and (max-height:800px){.kat li>*{--ik:20px}.ik{grid-row:1}}
 @media(min-width:1181px) and (max-width:1300px){.kat li>*{--ik:32px;column-gap:7px}.kat li b{font-size:14.6px}.kat li b[style*=":El"]{font-size:13px}.ga li b{font-size:13.4px}}
 @media(max-width:380px){.kat li b,.ga li b{font-size:13.5px}.kat li>*{column-gap:6px}}
@@ -147,3 +149,4 @@ li .acik .ik{color:#b3231f;transform:scale(1.14)}
 /* G&A bolumleri: solda evler, sagda ofis ve vize merkezi */
 .gruplar{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:0 18px}.g-harun{grid-row:1/3}.gruplar h3{font-weight:400;font-size:15px;line-height:1.3;padding:9px 0 0}.ga .gruplar ol{display:block}.g-italya h3{padding-top:11px}
 @media(max-width:800px){.gruplar h3{font-size:13px;padding-top:4px}.g-italya h3{padding-top:5px}}
+@media(max-width:380px){.kat li b[style*="Neon"]{font-size:13.4px}}
