@@ -3,7 +3,7 @@
 const S=1e3; // surenler icin yil (sonsuz)
 const VERI=JSON.parse(document.querySelector('#planveri').textContent),MET=VERI.met;let L=0; // L: 0 TR, 1 EN
 const ODA=VERI.oda.map(o=>[o[0],o[1],o[2],o[3],o[4],o[5]??S,o[6]]),PR=VERI.isler,oad=o=>o[1]?o[1][L]:'Kübrante',kac=t=>t.replace(/&/g,'&amp;');
-const sv=document.querySelector('.sah svg'),sah=document.querySelector('.sah'),nt=document.querySelector('.nt'),az=matchMedia('(prefers-reduced-motion:reduce)').matches,BUGUN=9.98;let dur,mob,U,B,V0,vb,LG='',kr,ok,acik=null,ho=null;
+const sv=document.querySelector('.sah svg'),sah=document.querySelector('.sah'),nt=document.querySelector('.nt'),az=(()=>{try{return localStorage.sakin==='1'}catch{return false}})(),BUGUN=9.98;let dur,mob,U,B,V0,vb,LG='',kr,ok,acik=null,ho=null;
 const R=(t0,b0,t1,b1,c,e='')=>{const u=v=>Math.min(v*U,6000);const[x,y,w,h]=mob?[b0,u(t0),b1-b0,u(t1)-u(t0)]:[u(t0),b0,u(t1)-u(t0),b1-b0];return`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}" ${e}/>`};
 const D=10; // duvar kalinligi
 function H(b,t0,t1,bos=[],cam=[],c='w'){let s='',t=t0;const k=D/2/U;for(const[a,z,tip]of[...bos.map(q=>[...q,0]),...cam.map(q=>[...q,1])].sort((p,q)=>p[0]-q[0])){s+=R(t-(t===t0?k:0),b-D/2,a,b+D/2,c);if(tip&&c==='w'){s+=R(a,b-2.6,z,b+2.6,'c')+R(a,b,z,b,'c');for(let i=a+.5;i<z-.1;i+=.5)s+=R(i-.012,b-4,i+.012,b+4,'w')}t=z}return s+R(t-(t===t0?k:0),b-D/2,t1+(t1<S?k:0),b+D/2,c)}

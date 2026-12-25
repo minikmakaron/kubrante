@@ -1,6 +1,7 @@
 const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)],kis=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),yum=v=>v*v*(3-2*v);
-const yerel=/^(localhost|127\.)/.test(location.hostname); // taslakta hareket hep acik
-const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches&&!yerel;document.documentElement.classList.toggle('sakin',sakin);
+// Hareket varsayilan olarak acik: bilgisayarinda animasyonu kapatmis ziyaretciye altta kapatma dugmesi cikar
+let sakin=false;try{sakin=localStorage.sakin==='1'}catch{}document.documentElement.classList.toggle('sakin',sakin);
+if(sakin||matchMedia('(prefers-reduced-motion:reduce)').matches){const b=document.createElement('button');b.type='button';b.className='az';b.dataset.en=sakin?'Turn motion on':'Turn motion off';b.textContent=sakin?'Hareketi aç':'Hareketi kapat';b.onclick=()=>{try{localStorage.sakin=sakin?'':'1'}catch{}location.reload()};$('footer').append(b)}
 const pr=$$('.proje'),[mer,kar,sir]=pr,g=$('.gar'),k=$('.kesit'),oda=$$('.odalar button'),sal=$$('.salon'),lis=$$('.liste button'),yan=$$('.yanik'),kare=$$('.kareler>div:not(.renk)'),isi=$$('.renk i'),W=1.3,E=2.3,M=[.5179,.2577,.3436],gir_=$("#giris"),gim=$$(".gorseller img"),gbt=$$("li [data-g]");
 const boy=()=>innerHeight,kok=document.documentElement;
 // gezinti yalnizca sahnesi olan bir projeye tiklaninca acilir; acilista tekerlek siradan kaydirmadir
@@ -41,7 +42,7 @@ const oyna=(v,a)=>{if(!v)return;if(a&&!sakin){if(v.paused)v.play().catch(()=>{})
 let gi=-1,gUst=-1,gZ=0;function gSec(i){if(i===gi)return;gi=i;[gim,gbt].forEach(l=>l.forEach((x,j)=>x.classList.toggle('acik',j===i)))}gSec(0);
 gbt.forEach((b,i)=>{b.onpointerenter=()=>{gUst=i;gSec(i)};b.onfocus=()=>{gUst=i;gSec(i)};b.onpointerleave=b.onblur=()=>{gUst=-1;gZ=performance.now()}});
 let odX=0;const odak=()=>{const h=$('#giris h1'),a=$('.giris-alt'),u=$('.ust').offsetHeight,dar=innerWidth<=800,bos=innerHeight-u-a.offsetHeight-(dar?12:20),ara=dar?12:34,en=Math.min(innerWidth*(dar?.78:.44),Math.max(120,(bos-ara-6)*4.4)),pay=Math.max(4,(bos-ara-en/4.4)/2);h.style.width=en+'px';h.style.top=u+pay+'px';a.style.bottom=(dar?12:20)+(dar?0:pay*.6)+'px';odX=h.offsetLeft+h.offsetWidth*h.dataset.ox};odak();addEventListener('resize',odak);document.fonts.ready.then(odak);
-let geldiZ=0;
+let geldiZ=0,sv=.62,oH=0;const ses=$('.ses');
 // ana dongu: butun sahneler kaydirmaya bagli
 const goster=(e,v)=>{e.classList.toggle('var',v);e.inert=!v};
 let H=scrollY/boy(),T=0,t=0,lx=.62,ly=.42,ix=600,iy=300,onY=false;const kap=$('.kapilar');
@@ -54,6 +55,6 @@ const yy=yHazir&&T>=1.3;mer.classList.toggle('yuruyor',yy);if(t<2.1&&!yy){const 
 lx+=(hx-lx)*.09;ly+=(hy-ly)*.09;const X=lx*a.width,Y=ly*a.height,b0=yum(kis((t-.1)/1)),gir=sakin?1:yum((geldiZ?yum(kis((z-geldiZ-900)/1100)):0)),r=(Math.min(a.width,a.height)*.24+b0*Math.hypot(a.width,a.height)*1.05)*gir,s=mer.style;
 s.setProperty('--rr',r+'px');s.setProperty('--hx',X+'px');s.setProperty('--hy',Y+'px');s.setProperty('--lx',X+a.left-b.left+'px');s.setProperty('--ly',Y+a.top-b.top+'px');s.setProperty('--buyut',1.16-.16*b0)}
 const kd=t<2.1?1-yum(kis((t-1.5)/.5)):yum(kis((t-2.15)/.6));kap.style.visibility=t>1.5&&t<2.75?'visible':'hidden';kap.style.setProperty('--k',kd*104+'%');
-if(t>=2.1&&t<6){kar.classList.toggle('yandi',t>2.35);if(ustu>=0&&Math.abs(t-ustuT)>.12)ustu=-1;odaSec(ustu>=0?ustu:kis(Math.floor((t-2.75)/.5),0,4));sozDol(kis((t-2.6)/2.45))}
+if(t>=2.1&&t<6){const v=Math.min(1,Math.abs(H-oH)*42);sv+=((.62+.6*v)-sv)*(v>.1?.3:.04);ses.style.setProperty('--sv',sv);kar.classList.toggle('yandi',t>2.35);if(ustu>=0&&Math.abs(t-ustuT)>.12)ustu=-1;odaSec(ustu>=0?ustu:kis(Math.floor((t-2.75)/.5),0,4));sozDol(kis((t-2.6)/2.45))}
 if(t>=5.2){sir.style.setProperty('--iris',yum(kis((t-5.2)/.75))*125+'%');sec(t<8?0:t<8.65?1:2);const f=1-yum(kis((t-6.85)/.65));g.style.setProperty('--f',f);if(f>0){const a=g.getBoundingClientRect(),m=z-son<4000&&px!==null,rx=m?(px-a.left)/a.width:.5+.3*Math.sin(z/1700),ry=m?(py-a.top)/a.height:.4+.2*Math.sin(z/1100),R=.2*a.width;ix+=(rx*a.width-ix)*.08;iy+=(ry*a.height-iy)*.08;isi.forEach((e,j)=>{const w=z/1900+j*2.094;e.style.transform=`translate(${ix+Math.cos(w)*R}px,${iy+Math.sin(w)*R*.7}px)`})}g.classList.toggle('tam',f>.999);isik();const q=k.getBoundingClientRect();let fx=q.left+q.width*(.5+.34*Math.sin(z/2600)),fy=q.top+q.height*.68;if(z-son<4000&&px!==null)fx=px,fy=py;k.style.setProperty('--fx',fx-q.left+'px');k.style.setProperty('--fy',fy-q.top+'px')}
-if(!onY&&t>3){onY=true;$$('.gar video').forEach(v=>v.preload='auto')}oyna($('.vitray'),t>=5.2&&t>6.8);kare.forEach((d,i)=>oyna($('video',d),t>=5.2&&i===aktifS));requestAnimationFrame(don)}requestAnimationFrame(don);
+oH=H;if(!onY&&t>3){onY=true;$$('.gar video').forEach(v=>v.preload='auto')}oyna($('.vitray'),t>=5.2&&t>6.8);kare.forEach((d,i)=>oyna($('video',d),t>=5.2&&i===aktifS));requestAnimationFrame(don)}requestAnimationFrame(don);
