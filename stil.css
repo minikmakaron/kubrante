@@ -158,3 +158,9 @@ li .acik .ik{color:#b3231f;transform:scale(1.14)}
 footer .az{grid-column:1;justify-self:start}.inik body[data-p="g"] .ust{background:var(--kagit);border-color:var(--ink)}
 @media(max-width:800px){.ust nav{gap:11px;font-size:13px}.ust nav #dil{padding-left:10px}.marka{width:98px}.ad{font-size:12px}}
 @media(max-width:800px){footer{padding:44px 18px}}
+
+/* ilk ekranda projenin goruntusu (masaustu) ve listenin altinda gorsel seridi (telefon) */
+.kat em{grid-area:3/2;justify-self:start;font:600 13px/1.2 Bas;letter-spacing:.02em;color:#b3231f;margin-top:1px}
+.pencere{display:none}.serit{display:none}
+@media(min-width:801px){.ogrenci{position:relative}.pencere{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 22px);height:var(--ph,0);overflow:hidden;cursor:pointer}.pencere img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pen .7s}@keyframes pen{from{opacity:0}}}
+@media(max-width:800px){.kat em{font-size:12px}html:not(.tur) .serit{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;z-index:5;background:var(--kagit);padding:6px 18px 26px;scroll-padding:18px}.serit a{flex:0 0 80vw;scroll-snap-align:start;text-decoration:none;color:var(--ink)}.serit img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.serit b{display:block;font:600 19px/1.2 Bas;padding-top:9px}}

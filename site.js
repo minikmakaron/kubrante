@@ -43,9 +43,10 @@ let yo=-1;function yuru(o,p){o=yHazir?o:0;if(o!==yo){yo=o;mer.style.setProperty(
 // donen videolar yalnizca gorunurken oynar
 const oyna=(v,a)=>{if(!v)return;if(a&&!sakin){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
 // karsilama: harflerin icinden projeler gorunur, kaydirinca L harfinin icinden Mercek'e girilir
-let gi=-1,gUst=-1,gZ=0;function gSec(i){if(i===gi)return;gi=i;[gim,gbt].forEach(l=>l.forEach((x,j)=>x.classList.toggle('acik',j===i)))}gSec(0);
+let gi=-1,gUst=-1,gZ=0;function gSec(i){if(i===gi)return;gi=i;[gim,gbt].forEach(l=>l.forEach((x,j)=>x.classList.toggle('acik',j===i)));const n=new Image();n.alt='';n.src=gim[i].src;n.decode().catch(()=>{}).then(()=>{if(i!==gi)return;pen.append(n);setTimeout(()=>{while(pen.firstChild!==n&&pen.contains(n))pen.firstChild.remove()},750)})}const pen=$('.pencere');gSec(0);
+pen.onclick=()=>gbt[gi].click();pen.onpointerenter=()=>{gUst=gi};pen.onpointerleave=()=>{gUst=-1;gZ=performance.now()};
 gbt.forEach((b,i)=>{b.onpointerenter=()=>{gUst=i;gSec(i)};b.onfocus=()=>{gUst=i;gSec(i)};b.onpointerleave=b.onblur=()=>{gUst=-1;gZ=performance.now()}});
-let odX=0;const odak=()=>{const h=$('#giris h1'),a=$('.giris-alt'),u=$('.ust').offsetHeight,dar=innerWidth<=800,bos=innerHeight-u-a.offsetHeight-(dar?12:20),ara=dar?12:34,en=Math.min(innerWidth*(dar?.78:.44),Math.max(120,(bos-ara-6)*4.4)),pay=Math.max(4,(bos-ara-en/4.4)/2);h.style.width=en+'px';h.style.top=u+pay+'px';a.style.bottom=(dar?12:20)+(dar?0:pay*.6)+'px';odX=h.offsetLeft+h.offsetWidth*h.dataset.ox};odak();addEventListener('resize',odak);document.fonts.ready.then(odak);
+let odX=0;const odak=()=>{$$('.giris-alt>p').forEach(p=>p.style.maxWidth=innerWidth>800?$('.ogrenci').offsetLeft-24+'px':'');const h=$('#giris h1'),a=$('.giris-alt'),u=$('.ust').offsetHeight,dar=innerWidth<=800,bos=innerHeight-u-a.offsetHeight-(dar?12:20),ara=dar?12:34,en=Math.min(innerWidth*(dar?.78:.44),Math.max(120,(bos-ara-6)*4.4)),pay=Math.max(4,(bos-ara-en/4.4)/2);h.style.width=en+'px';h.style.top=u+pay+'px';a.style.bottom=(dar?12:20)+(dar?0:pay*.6)+'px';odX=h.offsetLeft+h.offsetWidth*h.dataset.ox;const o=$('.ogrenci').getBoundingClientRect().top-u-22-26;$('.pencere').style.setProperty('--ph',(o<90?0:Math.min(o,$('.ogrenci').offsetWidth*.8))+'px')};odak();addEventListener('resize',odak);document.fonts.ready.then(odak);
 let geldiZ=0,sv=.62,oH=0;const ses=$('.ses');
 // ana dongu: butun sahneler kaydirmaya bagli
 const goster=(e,v)=>{e.classList.toggle('var',v);e.inert=!v};
