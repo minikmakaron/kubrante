@@ -26,7 +26,7 @@ a{color:inherit}img{display:block}button{font:inherit;color:inherit;background:n
 .ust{position:fixed;inset:0 0 auto;z-index:20;height:var(--ust);display:flex;align-items:center;gap:22px;padding:0 40px;background:var(--z);color:var(--y);border-bottom:1px solid;transition:background .5s,color .5s}
 .ad{display:flex;align-items:center;gap:18px;font-size:18px;white-space:nowrap;text-decoration:none}.is{font-size:15px}
 nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px}nav button{padding:12px 0}nav a{padding:12px 0;text-decoration:none}.kim a{text-decoration:none}:is(nav a,nav button,.kim a):hover{text-decoration:underline;text-underline-offset:6px}nav #dil{padding-left:20px;border-left:1px solid}
-#yol{height:1400vh}.ekran{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#yol{height:100vh;height:100svh}.tur #yol{height:1400vh}.ekran{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .proje{position:absolute;inset:var(--ust) 0 0;display:flex;flex-direction:column;background:var(--z);color:var(--y);visibility:hidden}.proje.var{visibility:visible}
 #mercek{--z:var(--kagit);--y:var(--ink)}#karaoke{--z:#120609;--y:#f6e4e6;--r:#ff5a4d}#sirkeci{--z:var(--gece);--y:var(--ucuk)}
 .sahne{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
