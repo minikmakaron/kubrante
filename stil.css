@@ -28,7 +28,7 @@ a{color:inherit}img{display:block}button{font:inherit;color:inherit;background:n
 .ust{position:fixed;inset:0 0 auto;z-index:20;height:var(--ust);display:flex;align-items:center;gap:22px;padding:0 40px;background:var(--z);color:var(--y);border-bottom:1px solid;transition:background .5s,color .5s}
 .ad{display:flex;align-items:center;gap:18px;font-size:18px;white-space:nowrap;text-decoration:none}.is{font-size:15px}
 nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px}nav button{padding:12px 0}nav a{padding:12px 0;text-decoration:none}.kim a{text-decoration:none}:is(nav a,nav button,.kim a):hover{text-decoration:underline;text-underline-offset:6px}nav #dil{padding-left:20px;border-left:1px solid}
-#yol{height:100vh;height:100svh}.tur #yol{height:1400vh}.ekran{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#yol{height:100vh;height:100svh}.tur #yol{height:calc(var(--tb,5)*100vh + 100svh)}.ekran{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .proje{position:absolute;inset:var(--ust) 0 0;display:flex;flex-direction:column;background:var(--z);color:var(--y);visibility:hidden}.proje.var{visibility:visible}
 #mercek{--z:var(--kagit);--y:var(--ink)}#karaoke{--z:#120609;--y:#f6e4e6;--r:#ff5a4d}#sirkeci{--z:var(--gece);--y:var(--ucuk)}
 .sahne{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
@@ -153,3 +153,5 @@ li .acik .ik{color:#b3231f;transform:scale(1.14)}
 @media(max-width:800px){.gruplar h3{font-size:13px;padding-top:4px}.g-italya h3{padding-top:5px}}
 @media(max-width:380px){.kat li b[style*="Neon"]{font-size:13.4px}}
 .az{display:block;padding:10px 0;text-decoration:underline;text-underline-offset:5px;font-size:15px}
+.siradaki{display:none;position:relative;z-index:5;background:var(--gece);color:var(--ucuk);padding:48px 40px 8px;font-size:17px}.tur .siradaki{display:block}.siradaki button{display:block;padding:8px 0;font:400 clamp(34px,5vw,76px)/1.1 Bas;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:9px}
+@media(max-width:800px){.siradaki{padding:34px 18px 4px}}

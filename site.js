@@ -5,13 +5,17 @@ if(sakin||matchMedia('(prefers-reduced-motion:reduce)').matches){const b=documen
 const pr=$$('.proje'),[mer,kar,sir]=pr,g=$('.gar'),k=$('.kesit'),oda=$$('.odalar button'),sal=$$('.salon'),lis=$$('.liste button'),yan=$$('.yanik'),kare=$$('.kareler>div:not(.renk)'),isi=$$('.renk i'),W=1.3,E=2.3,M=[.5179,.2577,.3436],gir_=$("#giris"),gim=$$(".gorseller img"),gbt=$$("li [data-g]");
 const boy=()=>innerHeight,kok=document.documentElement;
 // gezinti yalnizca sahnesi olan bir projeye tiklaninca acilir; acilista tekerlek siradan kaydirmadir
-let tur=false;const turAc=()=>{tur=true;kok.classList.add('tur')},turKap=()=>{tur=false;kok.classList.remove('tur')};
-const git=t=>{if(t>50){if(tur){turKap();scrollTo({top:0,behavior:'instant'})}}else if(t>0&&!tur){scrollTo({top:0,behavior:'instant'});turAc()}scrollTo({top:t>50?document.body.scrollHeight:t*boy(),behavior:sakin?'auto':'smooth'})};
+// Her proje kendi araliginda gezilir; sonuna gelince sayfa biter, sonraki projeye dugmeyle gecilir. [bas, son, giris, ad]
+const AR=[[0,5.08,1.3,'Mercek Hotel'],[5.8,8.74,6.35,'Japan Karaoke'],[9.6,12.9,10.1,'Sirkeci Garı']];
+let tur=false,ara=AR[0];const turAc=(a=AR[0])=>{tur=true;ara=a;kok.classList.add('tur');$('#yol').style.setProperty('--tb',a[1]-a[0]);$('.siradaki button').textContent=AR[(AR.indexOf(a)+1)%3][3]},turKap=()=>{tur=false;kok.classList.remove('tur')};
+const arHangi=t=>AR.find(a=>t<=a[1]+.05)||AR[2];
+const git=t=>{const y=v=>scrollTo({top:v,behavior:sakin?'auto':'smooth'}),z=v=>scrollTo({top:v,behavior:'instant'});if(t>50){if(tur){turKap();z(0)}y(document.body.scrollHeight);return}if(t<=0){if(tur&&ara!==AR[0]){turKap();z(0)}else y(0);return}const a=arHangi(t);if(!tur||ara!==a){turAc(a);z(0)}y((t-a[0])*boy())};
+$('.siradaki button').onclick=()=>git(AR[(AR.indexOf(ara)+1)%3][2]);
 // girisle sahne arasinda yarim kalinmaz
-let sonY=0,yon=1,durT=0;addEventListener('scroll',()=>{yon=scrollY<sonY?-1:1;sonY=scrollY;clearTimeout(durT);if(tur)durT=setTimeout(()=>{const h=scrollY/boy();if(h<.01)turKap();else if(h<1.27)git(yon<0?0:1.3)},180)},{passive:true});
+let sonY=0,yon=1,durT=0;addEventListener('scroll',()=>{yon=scrollY<sonY?-1:1;sonY=scrollY;clearTimeout(durT);if(tur&&ara===AR[0])durT=setTimeout(()=>{const h=scrollY/boy();if(h<.01)turKap();else if(h<1.27)git(yon<0?0:1.3)},180)},{passive:true});
 // okuma sayfasindan geri donunce kalinan sahne
-addEventListener('pagehide',()=>{try{sessionStorage.tur=tur?scrollY/boy():''}catch{}});
-try{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'&&+sessionStorage.tur){history.scrollRestoration='manual';turAc();scrollTo({top:sessionStorage.tur*boy(),behavior:'instant'})}}catch{}
+addEventListener('pagehide',()=>{try{sessionStorage.tur=tur?ara[0]+Math.min(scrollY/boy(),ara[1]-ara[0]):''}catch{}});
+try{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'&&+sessionStorage.tur){history.scrollRestoration='manual';const t=+sessionStorage.tur,a=arHangi(t);turAc(a);scrollTo({top:(t-a[0])*boy(),behavior:'instant'})}}catch{}
 $$('[data-git]').forEach(b=>b.onclick=()=>git(+b.dataset.git));
 // sarki sozu
 const soz=$('.soz');let kel=[];function sozYaz(en){soz.innerHTML='<i class="top"></i>'+(en?soz.dataset.enSoz:soz.dataset.tr).split(' ').map(w=>`<b>${w}</b>`).join(' ');kel=$$('b',soz)}sozYaz(false);
@@ -46,10 +50,10 @@ let geldiZ=0,sv=.62,oH=0;const ses=$('.ses');
 // ana dongu: butun sahneler kaydirmaya bagli
 const goster=(e,v)=>{e.classList.toggle('var',v);e.inert=!v};
 let H=scrollY/boy(),T=0,t=0,lx=.62,ly=.42,ix=600,iy=300,onY=false;const kap=$('.kapilar');
-function don(z){const hedef=tur?scrollY/boy():0;H=sakin||Math.abs(hedef-H)>3?hedef:H+(hedef-H)*.14;if(Math.abs(hedef-H)<.0004)H=hedef;T=H-W;t=T<1.4?Math.max(0,T):Math.max(1.4,T-E);
+function don(z){const hedef=tur?Math.min(ara[1],ara[0]+scrollY/boy()):0;H=sakin||Math.abs(hedef-H)>3?hedef:H+(hedef-H)*.14;if(Math.abs(hedef-H)<.0004)H=hedef;T=H-W;t=T<1.4?Math.max(0,T):Math.max(1.4,T-E);
 const giriste=H<W-.12;goster(gir_,giriste);if(giriste){const q=kis(H/(W-.12)),s=gir_.style;s.setProperty('--olcek',Math.pow(260,q*q*(1.6-.6*q)));s.setProperty('--tx',(innerWidth/2-odX)*yum(kis(q/.7))+'px');s.setProperty('--ga',1-kis(q/.28));s.setProperty('--go',1-kis((q-.5)/.3));$('.krem').style.opacity=1-kis((q-.86)/.14);$('.giris-alt').inert=q>.2;if(gUst<0&&q<.1&&z-gZ>2400){gZ=z;gSec((gi+1)%gim.length)}}
 if(!geldiZ&&H>.72)geldiZ=z,mer.classList.add('geldi');if(geldiZ&&H<.3)geldiZ=0,mer.classList.remove('geldi');
-yuru(kis((T-1.05)/.25),kis((T-1.2)/2.65));
+yuru(kis((T-1.05)/.25),kis((T-1.2)/2.5));
 const p=H<.75?'g':t<2.1?0:t<5.55?1:2;document.body.dataset.p=p;goster(mer,t<2.1);mer.inert=giriste||t>=2.1;goster(kar,t>=2.1&&t<6);goster(sir,t>=5.2);
 const yy=yHazir&&T>=1.3;mer.classList.toggle('yuruyor',yy);if(t<2.1&&!yy){const a=$('.sahne',mer).getBoundingClientRect(),b=$('.kutu').getBoundingClientRect();let hx=.68+.17*Math.sin(z/2300),hy=.42+.2*Math.sin(z/1500);if(sakin)hx=.7,hy=.4;if(z-son<3000&&px!==null){hx=(px-a.left)/a.width;hy=(py-a.top)/a.height}
 lx+=(hx-lx)*.09;ly+=(hy-ly)*.09;const X=lx*a.width,Y=ly*a.height,b0=yum(kis((t-.1)/1)),gir=sakin?1:yum((geldiZ?yum(kis((z-geldiZ-900)/1100)):0)),r=(Math.min(a.width,a.height)*.24+b0*Math.hypot(a.width,a.height)*1.05)*gir,s=mer.style;
